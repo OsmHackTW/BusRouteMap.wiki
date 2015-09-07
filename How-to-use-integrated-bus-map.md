@@ -1,4 +1,4 @@
-# Inner HTML Map (內嵌式地圖)
+# Integrated HTML Map (內嵌式地圖)
 
 ## 前置作業:
 
