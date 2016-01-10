@@ -35,6 +35,6 @@ Locate in LocalData folder
 ]
 ```
 ### Description
-* `categoryOSMRef` Bus category reference ,must match 'ref:category' in your OSM relation data 
+* `categoryOSMRef` Bus category reference ,must match `ref:category` in your OSM relation data 
 * `categoryName` Bus category name for select bar
 * `colourScheme` Define the color of bus line , bus stop. Use **Hex Color** format.
