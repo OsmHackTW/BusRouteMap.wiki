@@ -13,9 +13,9 @@ Locate in LocalData folder
 ### Description
 * `TargetCity` Your city name.
 * `TargetNetwork` Network name for query by overpass api.
-* `CategoryJSON` Category json file See below how to edit it.
-* `BusStopRealTimeUrl` Query url discover the bus come yet , provide from your government. 
-* `BusRouteInfoUrl`Query url discover the bus info , also provide from your government. 
+* `CategoryJSON` Category json file.  See below how to edit it.
+* `BusStopRealTimeUrl` Query url for user discovers the bus what time comes yet , provide from your government. 
+* `BusRouteInfoUrl` Query url for user discovers the bus info , also provide from your government. 
 
 ## MainCategory.json
 * Also locate in LocalData folder
