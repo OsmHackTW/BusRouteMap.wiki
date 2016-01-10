@@ -1,1 +1,18 @@
-Welcome to the BusRouteMap wiki!
+## Config.json
+Locate in LocalData folder
+
+```javascript
+{
+  "TargetCity":"臺南市",
+  "TargetNetwork":"臺南市公車",
+  "CategoryJSON":"LocalData/MainCategory.json",
+  "BusStopRealTimeUrl":"http://www.2384.com.tw/qrcode/vstop?code=",
+  "BusRouteInfoUrl":"http://www.2384.com.tw/ebus/pathInfo.jsp?pathId="
+}
+```
+### Description
+* `TargetCity` Your city name.
+* `TargetNetwork` Network name for query by overpass api.
+
+## MainCategory.json
+
