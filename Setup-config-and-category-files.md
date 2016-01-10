@@ -13,6 +13,28 @@ Locate in LocalData folder
 ### Description
 * `TargetCity` Your city name.
 * `TargetNetwork` Network name for query by overpass api.
+* `CategoryJSON` Category json file See below how to edit it.
+* `BusStopRealTimeUrl` Query url discover the bus come yet , provide from your government. 
+* `BusRouteInfoUrl`Query url discover the bus info , also provide from your government. 
 
 ## MainCategory.json
+* Also locate in LocalData folder
+* Structure: Array > Many Objects > Many Properties
 
+```javascript
+[
+	{
+		"categoryOSMRef":"CityBus",
+		"categoryName":"市區公車",
+		"colourScheme":{
+			"MainLineColour":"#9900CC",
+			"ExtendLineColour":"#D699EB",
+			"StopColour":"#9900CC"
+		}
+	}
+]
+```
+### Description
+* `categoryOSMRef` Bus category reference ,must match 'ref:category' in your OSM relation data 
+* `categoryName` Bus category name for select bar
+* `colourScheme` Define the color of bus line , bus stop. Use **Hex Color** format.
