@@ -1,5 +1,4 @@
-# Integrated HTML Map (內嵌式地圖)
-
+# Integrated HTML Map
 ## Example:
 
 * http://osmhacktw.github.io/BusRouteMap/DivTest.html
