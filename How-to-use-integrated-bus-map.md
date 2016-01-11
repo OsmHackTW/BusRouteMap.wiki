@@ -1,43 +1,56 @@
 # Integrated HTML Map (內嵌式地圖)
 
-## 前置作業:
+## Example:
 
-* 下載專案檔
-* 複製build資料夾到你的專案中 (刪除 TainanBus.min.js , 因為沒有用到)
-* 複製LocalData資料夾到你的專案中 (除了 AllBusRoutes.json 、 MainCategory.json 以外 , 其他刪除)
-* 複製js資料夾到你的專案中 (刪除 bootbox.min.js , 因為沒有用到)
-* 複製css資料夾到你的專案中
+* http://osmhacktw.github.io/BusRouteMap/DivTest.html
 
-* 新增以下HTML片段到header元素內：
+## Prepare:
+
+* Clone this project.
+* Setup your Config.js and MainCategory.js files. (See [Setup config and category files](https://github.com/osmhacktw/BusRouteMap/wiki/Setup-config-and-category-files))
+* Generate route list json file. (AllBusRoutes.json , See [Build bus list Json files](https://github.com/osmhacktw/BusRouteMap/wiki/Build-bus-list-Json-files)) 
+* Create two folders in your target project folder. (build , LocalData)
+* Copy these files and folders:
+  * BusDiv.min.css > build folder
+  * BusDivPage.min.js > build folder
+  * Config.js > LocalData
+  * AllBusRoutes.json > LocalData
+  * MainCategory.js > LocalData
+  * lib folder
+
+* Copy the HTML section to `<Header>` element in your target page.
 
 ```html
-<link href="build/TDivbus.min.css" rel="stylesheet" />
+<link href="build/BusDiv.min.css" rel="stylesheet" />
 <link href="http://cdn.leafletjs.com/leaflet-0.7.3/leaflet.css" rel="stylesheet" />
-<link href="css/MarkerCluster.css" rel="stylesheet" />
-<link href="css/MarkerCluster.Default.css" rel="stylesheet" />
+<link href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/0.4.0/MarkerCluster.css" rel="stylesheet" />
+<link href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/0.4.0/MarkerCluster.Default.css" rel="stylesheet" />
 ```
 
-* 新增以下HTML片段到body元素尾端：
+* Copy the HTML section to the end of `<Body>` element in your target page.
 
 ```html
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js"></script>
-<script src="js/jquery.blockUI.js"></script>
-<script src="http://cdn.leafletjs.com/leaflet-0.7.3/leaflet.js"></script>
-<script src="js/leaflet.markercluster.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.4/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.blockUI/2.70.0-2014.11.23/jquery.blockUI.min.js"></script>
+
+<script src="http://cdn.leafletjs.com/leaflet/v0.7.7/leaflet.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/0.4.0/leaflet.markercluster.js"></script>
+<script src="lib/Leaflet.MakiMarkers.js"></script>
+
 <script src="build/CommonVariable.min.js"></script>
-<script src="build/TainanBusRender.min.js"></script>
-<script src="build/TainanBusDiv.min.js"></script>
+<script src="build/BusRender.min.js"></script>
+<script src="build/BusDivPage.min.js"></script>
 ```
 
-## 使用方法:
+## How to Use ?
 
-* 新增此Div元素到你想要顯示地圖的HTML片段之間：
+* Add the Div element to the section you want to display map.
 
 ```html
-<div id="map" bus-ref="6"></div>
+<div id="map" bus-ref="6,Y9"></div>
 ```
 
-* Div 元素名稱 **必須是map**
-* 會根據你在bus-ref填入的值來顯示相對應的路線，多路線請中間間隔逗號
-* (EX. 填入 **bus-ref="Red"** , 就會顯示紅幹線在地圖上;填入 **bus-ref="Blue,5"** , 就會顯示選單讓使用者選擇顯示藍幹線或市區5路)
-* 你可以藉由CSS標籤去控制map元素的大小(Ex. #map)
+* Name of Div element must be named **map**.
+* Display route depend on the value of **bus-ref** , one more bus routes use **comma** to separate them.
+  * (EX. Key **bus-ref="Red"** , it will render red-line bus on map ; Key **bus-ref="Blue,5"** , It'll display combo box , make user to choose route.)
+* You can use CSS to control size of **map** element. (Ex. #map)
