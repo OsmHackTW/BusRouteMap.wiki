@@ -1,0 +1,106 @@
+=Tagging scheme example=
+
+* Every route must be one '''RouteMaster''' relation contains several sub-relations.
+* Extend routes or detour routes must separate from main route. 
+* forward and backward must split two relations.
+
+==Relation==
+{|class="wikitable collapsible"
+!width=10%|Type
+!width=60%|Tagging
+!width=10%|Example
+!width=20%|Description
+|-
+|'''Route master'''
+|
+* '''type=route_master''' - Set the relation is route collection.
+* '''route_master=bus''' - Set the relation is bus route.
+* '''ref=5''' - Route code.
+* '''name=5路''' - Route name.
+* '''operator=府城客運''' - Route operator.
+* '''network=臺南市公車''' - network of routes.
+|
+|
+*Be careful：'''name''' and '''ref''' don't the same.
+|-
+|'''Route'''
+|
+* '''type=route''' - Set the relation is route.
+* '''route=bus''' - Set the relation is bus route.
+* '''ref=5''' - Route code.
+* '''name=5路(往嘉南科大_往程)''' - Route name (Type forward or backward in bracket clearly).
+* '''from=鹽行''' - Route start.
+* '''via=臺南火車站''' - Route via important areas.
+* '''to=市立醫院''' - Route destination.
+|
+|
+*此Relation只需包含正線、延駛和繞駛經過區域和站點，三者彼此的成員不可重覆。
+|}
+
+=== 成員 ===
+* 因為使用自訂Value，JSOM使用者請忽略警告。
+
+{| class="wikitable collapsible" border="1" cellspacing="0" cellpadding="2"
+|- style="background-color:#F8F4C2"
+! | 類型
+! | 元素
+! | 成員
+! | 說明
+! | 註解
+|-
+| '''Route_master''' || {{IconRelation}} || ''forward''<br>''backward''<br>''forward_extend''<br>''backward_extend'' ||  正線往程<br>正線返程<br>延駛or繞駛路線往程<br>延駛or繞駛路線返程 || 所有正線、延駛和繞駛路線的Relation
+|- 
+| '''Route''' || {{IconWay}}<br>{{IconNode}} || None<br>''platform'' ||  路線<br>公車站點<br> || 路線不需要設定Member的值
+|- 
+|}
+
+===公車站牌、站場===
+
+* 站場標記方式：
+** 設置一個stop_area的Relation，內包含公車月台、公車站牌等站場元素。
+
+{|class="wikitable collapsible"
+!width=10%|類型
+!width=50%|標記
+!width=10%|範例
+!width=30%|註解
+|-
+|[[File:osm element relation.svg|20px]] '''站場'''
+|
+*{{tag|type|public_transport}} - 標記為Relation。
+*{{tag|public_transport|stop_area}} - 標記此Relation為公車站場。
+*{{tag|name||''火車北站''}} - 該站場名稱。
+*{{tag|network||臺南市公車}} - 所屬公車路線網。
+*{{tag|operator||臺南市公車}} - 管理機關。
+|
+|
+|-
+|[[File:osm element area.svg|20px]] '''公車站'''
+|
+*{{tag|public_transport|station}} - 雖然地圖不會顯示，但還是以[[Public transport]]的樣式標記。
+*{{tag|building|transportation}} - 公車站主體建築
+*{{tag|name||''火車北站''}}
+|
+|
+|-
+|[[File:osm element way.svg|20px]] '''公車月台'''
+|
+*{{tag|public_transport|platform}} - 雖然地圖不會顯示，但還是以[[Public transport]]的樣式標記。
+*{{tag|layer||1}} - 月台的圖層等級，建議為0。
+|
+|
+|-
+|[[File:osm element node.svg|20px]] '''公車站牌'''
+|
+*{{tag|public_transport|platform}} - 標記此點為公車站牌。
+*{{tag|highway|bus_stop}} - 標記此點為公車站牌。
+*{{tag|bus|yes}} - 標記此點為公車站牌。
+*{{tag|name||''水萍塭公園''}} - 該站牌名稱。
+*{{tag|ref||2046}} - 該站牌的代碼。
+*{{tag|network||臺南市公車}} - 所屬公車路線網。
+*{{tag|operator||臺南市公車}} - 管理機關。
+*{{tag|bench||yes/no}} - 該站牌是否有附帶椅子。
+*{{tag|shelter||yes/no}} - 該站牌是否有附帶公車亭。
+|
+|
+|}
