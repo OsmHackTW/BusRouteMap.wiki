@@ -1,106 +1,175 @@
+* Adopted from [http://wiki.openstreetmap.org/wiki/Proposed_features/Public_Transport]
+
 =Tagging scheme example=
+* Use Tainan bus network as example.
+==Bus Route Relation==
 
 * Every route must be one '''RouteMaster''' relation contains several sub-relations.
 * Extend routes or detour routes must separate from main route. 
 * forward and backward must split two relations.
 
-==Relation==
 {|class="wikitable collapsible"
-!width=10%|Type
-!width=60%|Tagging
-!width=10%|Example
-!width=20%|Description
+! | Type
+! | Tagging
+! | Description
 |-
-|'''Route master'''
-|
-* '''type=route_master''' - Set the relation is route collection.
-* '''route_master=bus''' - Set the relation is bus route.
-* '''ref=5''' - Route code.
-* '''name=5路''' - Route name.
-* '''operator=府城客運''' - Route operator.
-* '''network=臺南市公車''' - network of routes.
-|
-|
-*Be careful：'''name''' and '''ref''' don't the same.
+|'''Route Master'''
+||
+* '''type=route_master'''
+* '''route_master=bus'''
+* '''ref=5'''
+* '''name=5路'''
+* '''operator=府城客運'''
+* '''network=臺南市公車'''
+|| 
+* Set the relation is route collection.
+* Set the relation is bus route.
+* Reference code of the route.
+* Route name.
+* Route operator.
+* Network of routes.
 |-
-|'''Route'''
-|
-* '''type=route''' - Set the relation is route.
-* '''route=bus''' - Set the relation is bus route.
-* '''ref=5''' - Route code.
-* '''name=5路(往嘉南科大_往程)''' - Route name (Type forward or backward in bracket clearly).
-* '''from=鹽行''' - Route start.
-* '''via=臺南火車站''' - Route via important areas.
-* '''to=市立醫院''' - Route destination.
-|
-|
-*此Relation只需包含正線、延駛和繞駛經過區域和站點，三者彼此的成員不可重覆。
+|'''Route''' 
+||
+* '''type=route'''
+* '''route=bus'''
+* '''ref=5'''
+* '''name=5路(往嘉南科大_往程)'''
+* '''from=鹽行'''
+* '''via=臺南火車站'''
+* '''to=市立醫院'''
+* '''ref:category=CityBus'''
+* '''ref:querycode=10164'''
+||
+* Set the relation is route.
+* Set the relation is bus route.
+* Route code.
+* Route name (Type forward or backward in bracket clearly).
+* Route start.
+* Route via important areas.
+* Route destination.
+* Route category , collect reference for grunt task. '''(Custom tag)'''
+* Route query code , usually the same as route code. '''(Custom tag)'''
 |}
 
-=== 成員 ===
-* 因為使用自訂Value，JSOM使用者請忽略警告。
+=== Member ===
+* Due to use custom tags , please JSOM user ignore warning.
 
-{| class="wikitable collapsible" border="1" cellspacing="0" cellpadding="2"
-|- style="background-color:#F8F4C2"
-! | 類型
-! | 元素
-! | 成員
-! | 說明
-! | 註解
+{| class="wikitable collapsible"
+! | Type
+! | Members
+! | Description
+! | Note
 |-
-| '''Route_master''' || {{IconRelation}} || ''forward''<br>''backward''<br>''forward_extend''<br>''backward_extend'' ||  正線往程<br>正線返程<br>延駛or繞駛路線往程<br>延駛or繞駛路線返程 || 所有正線、延駛和繞駛路線的Relation
+| '''Route_master''' 
+|| 
+* ''forward''
+* ''backward''
+* ''forward_extend''
+* ''backward_extend''
+||  
+* Forward relation of main route
+* Backward relation of main route
+* Forward relation of detour or extend route
+* Backward relation of detour or extend route
+||
+Above all main , detour and extend routes.
 |- 
-| '''Route''' || {{IconWay}}<br>{{IconNode}} || None<br>''platform'' ||  路線<br>公車站點<br> || 路線不需要設定Member的值
-|- 
+| '''Route''' 
+|| 
+* None
+* ''platform''
+||
+* Route (Way Element)
+* Bus Stop (Node Element)
+|| Don't set value for route member
 |}
 
-===公車站牌、站場===
+==Bus Station==
 
-* 站場標記方式：
-** 設置一個stop_area的Relation，內包含公車月台、公車站牌等站場元素。
+* Create the relation of '''stop_area''' contains bus stops , buildings and platforms.
+{|class="wikitable collapsible"
+! | Type
+! | Tagging
+! | Description
+|-
+| '''Bus station'''
+||
+* '''type=public_transport'''
+* '''public_transport=stop_area'''
+* '''name=火車北站'''
+* '''network=臺南市公車'''
+* '''operator=臺南市公車'''
+||
+* Set the relation is public transport relation.
+* Set the relation is bus station.
+* Station name
+* Belonging network of the station.
+* Operator of the station. 
+|-
+| '''Bus station building'''
+||
+* '''public_transport=station'''
+* '''building=transportation'''
+* '''name=火車北站'''
+||
+* Set the building is bus station.
+* Set the area is public transport building.
+* Building name.
+|-
+| '''Bus station platform'''
+||
+* '''public_transport=platform'''
+* '''layer=1'''
+||
+* Set the way is platform.
+* Layer of platform , default is zero.
+|}
+
+===Member===
+
+{| class="wikitable collapsible"
+! | Type
+! | Members
+! | Description
+! | Note
+|-
+| '''Stop_Area''' 
+|| 
+* ''platform''
+* None
+||  
+* Bus station platform.
+* Bus station building.
+|| Don't set value for the building.
+|}
+
+==Bus Stop==
 
 {|class="wikitable collapsible"
-!width=10%|類型
-!width=50%|標記
-!width=10%|範例
-!width=30%|註解
+! | Type
+! | Tagging
+! | Description
 |-
-|[[File:osm element relation.svg|20px]] '''站場'''
-|
-*{{tag|type|public_transport}} - 標記為Relation。
-*{{tag|public_transport|stop_area}} - 標記此Relation為公車站場。
-*{{tag|name||''火車北站''}} - 該站場名稱。
-*{{tag|network||臺南市公車}} - 所屬公車路線網。
-*{{tag|operator||臺南市公車}} - 管理機關。
-|
-|
-|-
-|[[File:osm element area.svg|20px]] '''公車站'''
-|
-*{{tag|public_transport|station}} - 雖然地圖不會顯示，但還是以[[Public transport]]的樣式標記。
-*{{tag|building|transportation}} - 公車站主體建築
-*{{tag|name||''火車北站''}}
-|
-|
-|-
-|[[File:osm element way.svg|20px]] '''公車月台'''
-|
-*{{tag|public_transport|platform}} - 雖然地圖不會顯示，但還是以[[Public transport]]的樣式標記。
-*{{tag|layer||1}} - 月台的圖層等級，建議為0。
-|
-|
-|-
-|[[File:osm element node.svg|20px]] '''公車站牌'''
-|
-*{{tag|public_transport|platform}} - 標記此點為公車站牌。
-*{{tag|highway|bus_stop}} - 標記此點為公車站牌。
-*{{tag|bus|yes}} - 標記此點為公車站牌。
-*{{tag|name||''水萍塭公園''}} - 該站牌名稱。
-*{{tag|ref||2046}} - 該站牌的代碼。
-*{{tag|network||臺南市公車}} - 所屬公車路線網。
-*{{tag|operator||臺南市公車}} - 管理機關。
-*{{tag|bench||yes/no}} - 該站牌是否有附帶椅子。
-*{{tag|shelter||yes/no}} - 該站牌是否有附帶公車亭。
-|
-|
+| '''Bus Stop'''
+||
+* '''public_transport=platform'''
+* '''highway=bus_stop'''
+* '''bus=yes'''
+* '''name=水萍塭公園'''
+* '''ref=2046'''
+* '''network=臺南市公車'''
+* '''operator=臺南市公車'''
+* '''bench=yes/no'''
+* '''shelter=yes/no'''
+||
+* Set the node is bus stop.
+* Set the node is bus stop.
+* Set the node is bus stop.
+* Name of the bus stop.
+* Reference code of bus stop.
+* Operator of the stop.
+* Belonging network of the stop.
+* The stop have bench to sit or not.
+* The stop have shelter to cover or not.
 |}
